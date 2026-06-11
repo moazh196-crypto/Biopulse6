@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>BioPulse | الموسوعة التفاعلية</title>
+    <style>
+        :root { --neon: #00f2ff; --bg: #0a0e14; }
+        body { background: var(--bg); color: white; font-family: 'Segoe UI', sans-serif; padding: 20px; display: flex; justify-content: center; }
+        .container { width: 100%; max-width: 600px; background: #151a23; border: 2px solid var(--neon); border-radius: 25px; padding: 30px; box-shadow: 0 0 30px rgba(0,242,255,0.2); }
+        h1 { text-align: center; color: var(--neon); margin-bottom: 20px; }
+        select { width: 100%; padding: 15px; margin: 10px 0; border-radius: 12px; background: #0c1017; color: white; border: 1px solid #444; font-size: 16px; }
+        #sim-box { margin-top: 25px; padding: 30px; border: 2px dashed #333; border-radius: 20px; text-align: center; min-height: 250px; background: #0c1017; }
+        .orb { width: 100px; height: 100px; border-radius: 50%; background: var(--neon); margin: 20px auto; box-shadow: 0 0 40px var(--neon); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(0.9); opacity: 0.7; } 50% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(0.9); opacity: 0.7; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🧬 BioPulse Atlas</h1>
+    <select id="gland" onchange="loadHormones()"><option>اختر الغدة الصماء...</option></select>
+    <select id="hormone" onchange="showSim()"><option>اختر الهرمون...</option></select>
+    
+    <div id="sim-box">
+        <h3 id="sim-title">اختر الهرمون لبدء المحاكاة</h3>
+        <div id="visual"></div>
+        <p id="desc" style="color: #888;">ستظهر هنا آلية عمل الهرمون فور اختياره</p>
+    </div>
+</div>
+
+<script>
+    const atlas = {
+        "الغدة النخامية": ["GH", "TSH", "ACTH", "FSH", "LH", "Prolactin", "ADH", "Oxytocin"],
+        "الغدة الدرقية": ["Thyroxin", "Calcitonin"],
+        "الغدد الجار درقية": ["PTH"],
+        "البنكرياس": ["Insulin", "Glucagon"],
+        "الغدة الكظرية": ["Adrenaline", "Noradrenaline", "Cortisol", "Aldosterone"],
+        "الغدد الجنسية": ["Testosterone", "Estrogen", "Progesterone", "Relaxin"],
+        "القناة الهضمية": ["Gastrin", "Secretin", "Cholecystokinin"],
+        "الغدة الصنوبرية": ["Melatonin"]
+    };
+
+    const gSelect = document.getElementById('gland');
+    Object.keys(atlas).forEach(g => gSelect.innerHTML += `<option value="${g}">${g}</option>`);
+
+    function loadHormones() {
+        const hSelect = document.getElementById('hormone');
+        hSelect.innerHTML = '<option>اختر الهرمون...</option>';
+        atlas[gSelect.value].forEach(h => hSelect.innerHTML += `<option value="${h}">${h}</option>`);
+    }
+
+    function showSim() {
+        const h = document.getElementById('hormone').value;
+        document.getElementById('sim-title').innerText = "محاكاة: " + h;
+        document.getElementById('visual').innerHTML = '<div class="orb"></div>';
+        document.getElementById('desc').innerText = "جاري محاكاة التأثير الحيوي لهرمون " + h + " على خلايا الجسم المستهدفة.";
+    }
+</script>
+</body>
+</html>
